@@ -61,7 +61,7 @@ Notes:
 |---|---|---|---|---|---|---|---|---|---|
 | 18 | 15 | 2.82e-5 | 2.79e-4 | Yes | 16 / 17 | 1 | 2.880 | 20.4 | 0 / 1 / 160 / 580 |
 | 16 | 13 | 1.09e-4 | 5.95e-4 | Yes | 16 / 17 | 1 | 2.541 | 23.1 | 0 / 1 / 144 / 521 |
-| 14 | 11 | | | | | | | | |
+| 14 | 11 | 4.08e-4 | 1.32e-3 | No  | 16 / 17 | 1 | 2.593 | 22.7 | 0 / 1 / 128 / 474 |
 | 20 | 17 | | | | | | | | |
 
 Fixed-point notes:
@@ -69,6 +69,9 @@ Fixed-point notes:
   Ports are 18 bits wide. Evidence: `results/fx_w18_n12/`.
 - The estimated clock (2.880 ns) is an HLS estimate against a 10 ns target, not post-route timing. At the 10 ns
   target clock the same 17-cycle interval gives about 5.9 M conversions/s.
+- FX-14 (2026-12-27): fails on theta (1.32x the threshold) at the same N=12 that passes with wider types.
+  Same symptom as float N=10, different cause: too few bits instead of too few iterations.
+  Evidence: `results/fx_w14_n12/`.
 - FX-16 (2026-12-27): RMSE(theta) roughly doubled vs FX-18 (uses ~60% of the budget) for ~10% fewer LUTs.
   The inputs themselves are quantized too (e.g. 0.6323 is stored as 0.6322 at 13 fractional bits), and that
   error is part of the measured RMSE. Evidence: `results/fx_w16_n12/`.
