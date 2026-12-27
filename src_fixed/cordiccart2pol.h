@@ -4,7 +4,7 @@
 #include "ap_fixed.h"
 
 #define NO_ITER 16
-#define FX_W 14
+#define FX_W 20
 
 typedef int   coef_t;
 typedef ap_fixed<FX_W, 3> data_t;

@@ -62,13 +62,15 @@ Notes:
 | 18 | 15 | 2.82e-5 | 2.79e-4 | Yes | 16 / 17 | 1 | 2.880 | 20.4 | 0 / 1 / 160 / 580 |
 | 16 | 13 | 1.09e-4 | 5.95e-4 | Yes | 16 / 17 | 1 | 2.541 | 23.1 | 0 / 1 / 144 / 521 |
 | 14 | 11 | 4.08e-4 | 1.32e-3 | No  | 16 / 17 | 1 | 2.593 | 22.7 | 0 / 1 / 128 / 474 |
-| 20 | 17 | | | | | | | | |
+| 20 | 17 | 8.56e-6 | 2.79e-4 | Yes | 16 / 17 | 1 | 2.881 | 20.4 | 0 / 1 / 176 / 629 |
 
 Fixed-point notes:
 - FX-18 (2026-12-27): loop II = 1 (iteration latency 2), no DSPs in the loop; the one DSP is the final `x * INV_G`.
   Ports are 18 bits wide. Evidence: `results/fx_w18_n12/`.
 - The estimated clock (2.880 ns) is an HLS estimate against a 10 ns target, not post-route timing. At the 10 ns
   target clock the same 17-cycle interval gives about 5.9 M conversions/s.
+- FX-20 (2026-12-27): RMSE(theta) unchanged from FX-18 (floor set by N=12 iterations); RMSE(r) about 3.3x
+  better (r error is fixed-point dominated). Costs about 8% more LUTs than FX-18. Evidence: `results/fx_w20_n12/`.
 - FX-14 (2026-12-27): fails on theta (1.32x the threshold) at the same N=12 that passes with wider types.
   Same symptom as float N=10, different cause: too few bits instead of too few iterations.
   Evidence: `results/fx_w14_n12/`.
