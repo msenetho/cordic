@@ -1,0 +1,68 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol 
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component 'C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol.cpp' from hls_config.cfg(7)
+INFO: [HLS 200-10] Adding design file 'C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol.h' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file 'C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol_test.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding test bench file 'C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol_test.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=cordiccart2pol' from hls_config.cfg(6)
+INFO: [HLS 200-1465] Applying config ini 'part=xczu7ev-ffvc1156-2-e' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xczu7ev-ffvc1156-2-e'
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/vitis-comp.json
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src_fixed/cordiccart2pol_test.cpp in debug mode
+   Compiling ../../../../../../src_fixed/cordiccart2pol.cpp in debug mode
+   Generating csim.exe
+In file included from ../../../../../../src_fixed/cordiccart2pol_test.cpp:1:
+In file included from ../../../../../../src_fixed/cordiccart2pol.h:4:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\ap_fixed.h:9:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\etc/ap_common.h:668:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\etc/ap_private.h:68:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\hls_half.h:26:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include/etc/hls_half_fpo.h:19:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\hls_fpo.h:140:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:150:
+C:/AMDDesignTools/2026.1/Vitis/include\gmp.h:58:9: warning: '__GMP_LIBGMP_DLL' macro redefined [-Wmacro-redefined]
+#define __GMP_LIBGMP_DLL  0
+        ^
+C:/AMDDesignTools/2026.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:142:9: note: previous definition is here
+#define __GMP_LIBGMP_DLL 1
+        ^
+1 warning generated.
+In file included from ../../../../../../src_fixed/cordiccart2pol.cpp:1:
+In file included from ../../../../../../src_fixed/cordiccart2pol.h:4:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\ap_fixed.h:9:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\etc/ap_common.h:668:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\etc/ap_private.h:68:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\hls_half.h:26:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include/etc/hls_half_fpo.h:19:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\hls_fpo.h:140:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:150:
+C:/AMDDesignTools/2026.1/Vitis/include\gmp.h:58:9: warning: '__GMP_LIBGMP_DLL' macro redefined [-Wmacro-redefined]
+#define __GMP_LIBGMP_DLL  0
+        ^
+C:/AMDDesignTools/2026.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:142:9: note: previous definition is here
+#define __GMP_LIBGMP_DLL 1
+        ^
+1 warning generated.
+---Testing results----------------------------------
+Test: x=0.8147, y=0.1268, golden theta=0.1545, golden r=0.8245, your theta=0.1534, your r=0.8245
+Test: x=0.6322, y=-0.2786, golden theta=-0.4149, golden r=0.6909, your theta=-0.4144, your r=0.6908
+Test: x=-0.5470, y=-0.9575, golden theta=-2.0898, golden r=1.1027, your theta=-2.0896, your r=1.1025
+Test: x=-0.4855, y=0.7002, golden theta=2.1769, golden r=0.8521, your theta=2.1768, your r=0.8522
+---RMS error----------------------------------
+----------------------------------------------
+   RMSE(R)           RMSE(Theta)
+0.000109401058580 0.000595328281634
+----------------------------------------------
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-112] Total CPU user time: 3 seconds. Total CPU system time: 6 seconds. Total elapsed time: 17.698 seconds; peak allocated memory: 148.062 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 25s

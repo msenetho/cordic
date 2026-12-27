@@ -60,7 +60,7 @@ Notes:
 | W | F (frac bits) | RMSE(r) | RMSE(theta) | Pass | Latency / interval | Loop II | Est. clock | Est. throughput | BRAM / DSP / FF / LUT |
 |---|---|---|---|---|---|---|---|---|---|
 | 18 | 15 | 2.82e-5 | 2.79e-4 | Yes | 16 / 17 | 1 | 2.880 | 20.4 | 0 / 1 / 160 / 580 |
-| 16 | 13 | | | | | | | | |
+| 16 | 13 | 1.09e-4 | 5.95e-4 | Yes | 16 / 17 | 1 | 2.541 | 23.1 | 0 / 1 / 144 / 521 |
 | 14 | 11 | | | | | | | | |
 | 20 | 17 | | | | | | | | |
 
@@ -69,7 +69,10 @@ Fixed-point notes:
   Ports are 18 bits wide. Evidence: `results/fx_w18_n12/`.
 - The estimated clock (2.880 ns) is an HLS estimate against a 10 ns target, not post-route timing. At the 10 ns
   target clock the same 17-cycle interval gives about 5.9 M conversions/s.
-- RMSE(theta) is within 1.4% of float N=12; RMSE(r) is about 180x larger than float but still about 35x under the threshold.
+- FX-16 (2026-12-27): RMSE(theta) roughly doubled vs FX-18 (uses ~60% of the budget) for ~10% fewer LUTs.
+  The inputs themselves are quantized too (e.g. 0.6323 is stored as 0.6322 at 13 fractional bits), and that
+  error is part of the measured RMSE. Evidence: `results/fx_w16_n12/`.
+- FX-18: RMSE(theta) is within 1.4% of float N=12; RMSE(r) is about 180x larger than float but still about 35x under the threshold.
 
 ## Not yet done
 - RTL co-simulation of any variant.
