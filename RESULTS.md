@@ -1,0 +1,78 @@
+# CORDIC Cartesian-to-polar: experiment results
+
+Target: AMD ZCU104 (xczu7ev-ffvc1156-2-e), Vitis HLS 2026.1, 10 ns target clock.
+Function: `cordiccart2pol(x, y, *r, *theta)`; theta in radians.
+Accuracy check: supplied testbench, 4 inputs (one per quadrant); pass if RMSE(r) and RMSE(theta) < 0.001.
+
+All performance and resource numbers are **HLS synthesis estimates**, not board measurements.
+Estimated throughput = 1000 / (estimated clock in ns x top-level interval), in M conversions/s.
+Passing the 4 supplied tests does not establish correctness for all inputs (axis inputs and zero are untested).
+
+## Folder layout
+
+```
+Cordic/
+  RESULTS.md            this file
+  scripts/save_run.ps1  archives one run into results/ and commits it
+  src/                  float source (N=12), built by the cordic_baseline component
+  src_fixed/            fixed-point source (ap_fixed<FX_W,3>, shift-add), for the cordic_fixed component
+  cordic_baseline/      Vitis workspace + HLS component (build output is git-ignored)
+  results/
+    float_source/       float sweep source (only ITERATIONS and 1/G changed per run)
+    float_n08/ ... float_n16_baseline/   one folder per run: logs and reports
+    iteration 1/        original copy of the baseline csynth.rpt (duplicated in float_n16_baseline/)
+```
+
+## Float sweep (data_t = float, 1/G rounded to 6 digits)
+
+| N | 1/G | RMSE(r) | RMSE(theta) | Pass | Latency / interval (cycles) | Loop II | Est. clock (ns) | Est. throughput (M/s) | BRAM / DSP / FF / LUT |
+|---|---|---|---|---|---|---|---|---|---|
+| 8  | 0.607259 | 1.67e-5 | 5.39e-3 | No  | 74 / 75   | 8 | 7.114 | 1.87 | 0 / 10 / 1253 / 1489 |
+| 10 | 0.607253 | 1.15e-6 | 1.37e-3 | No  | 90 / 91   | 8 | 7.114 | 1.55 | 0 / 10 / 1254 / 1493 |
+| 11 | 0.607253 | 1.29e-7 | 5.99e-4 | Yes | 98 / 99   | 8 | 7.114 | 1.42 | 0 / 10 / 1254 / 1493 |
+| 12 | 0.607253 | 1.55e-7 | 2.75e-4 | Yes | 106 / 107 | 8 | 7.114 | 1.31 | 0 / 10 / 1254 / 1493 |
+| 16 (baseline) | 0.607253 | 1.98e-7 | 1.67e-5 | Yes | 138 / 139 | 8 | 7.114 | 1.01 | 0 / 10 / 1254 / 1493 |
+
+### Where each number comes from
+
+| Run | C sim log | Synthesis report |
+|---|---|---|
+| N=16 | `float_n16_baseline/csim.log` | `float_n16_baseline/csynth.rpt` |
+| N=8  | `float_n08/csim.log` | Not saved; numbers were read from csynth.rpt in chat on 2026-12-22 before it was overwritten. `hls_compile.log` confirms II = 8. |
+| N=10 | `float_n10/csim.log` | Same as N=8 |
+| N=11 | `float_n11/csim.log` | Same as N=8 |
+| N=12 | `float_n12/csim.log` | `float_n12/csynth.rpt` |
+
+The C sim logs were recovered from Vitis's automatic `*.backup.log` copies on 2026-12-27.
+`results/float_source/` was reconstructed from code pasted in chat; compiled with the supplied
+testbench at N=12 it reproduces the logged RMSE values exactly.
+
+Notes:
+- An earlier N=11 run kept the 8-iteration constant (0.607259) by mistake: RMSE(r) = 8.54e-6, same RMSE(theta),
+  same hardware. Its logs are kept as `float_n11/*_superseded_wrong_gain.log`.
+- Loop II = 8 in every float run: the loop-carried dependency goes through a float multiply and a float add/sub.
+- Iteration count changes latency (about 8 cycles per iteration + about 10 fixed), not area: the loop reuses one
+  shared fmul and one shared fadd/fsub.
+- N = 12 is the reference for the fixed-point experiments (theta uses about 28% of the error budget).
+
+## Fixed-point sweep (data_t = ap_fixed<W,3>, N = 12, shift-add iterations)
+
+| W | F (frac bits) | RMSE(r) | RMSE(theta) | Pass | Latency / interval | Loop II | Est. clock | Est. throughput | BRAM / DSP / FF / LUT |
+|---|---|---|---|---|---|---|---|---|---|
+| 18 | 15 | 2.82e-5 | 2.79e-4 | Yes | 16 / 17 | 1 | 2.880 | 20.4 | 0 / 1 / 160 / 580 |
+| 16 | 13 | | | | | | | | |
+| 14 | 11 | | | | | | | | |
+| 20 | 17 | | | | | | | | |
+
+Fixed-point notes:
+- FX-18 (2026-12-27): loop II = 1 (iteration latency 2), no DSPs in the loop; the one DSP is the final `x * INV_G`.
+  Ports are 18 bits wide. Evidence: `results/fx_w18_n12/`.
+- The estimated clock (2.880 ns) is an HLS estimate against a 10 ns target, not post-route timing. At the 10 ns
+  target clock the same 17-cycle interval gives about 5.9 M conversions/s.
+- RMSE(theta) is within 1.4% of float N=12; RMSE(r) is about 180x larger than float but still about 35x under the threshold.
+
+## Not yet done
+- RTL co-simulation of any variant.
+- Axis and zero inputs.
+- Provided LUT implementation (`cordic_LUT`).
+- ZCU104 board integration.

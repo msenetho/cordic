@@ -1,0 +1,143 @@
+
+
+================================================================
+== Synthesis Summary Report of 'cordiccart2pol'
+================================================================
++ General Information: 
+    * Date:           Tue Dec 22 17:08:54 2026
+    * Version:        2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:        cordiccart2pol
+    * Solution:       hls
+    * Product family: zynquplus
+    * Target device:  xczu7ev-ffvc1156-2-e
+    
+
+* Performance & Resource Estimates: 
++--------------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+------+----------+------------+------------+-----+
+|                   Modules                  | Issue|               | Iteration|         | Trip |          |       Latency       |      |      |          |            |            |     |
+|                   & Loops                  | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack| BRAM |    DSP   |     FF     |     LUT    | URAM|
++--------------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+------+----------+------------+------------+-----+
+|+ cordiccart2pol                            |     -|              -|         -|      139|     -|        no|      138|  1.380e+03|  0.19|     -|  10 (~0%)|  1254 (~0%)|  1493 (~0%)|    -|
+| + cordiccart2pol_Pipeline_VITIS_LOOP_20_1  |     -|              -|         -|      131|     -|       yes|      131|  1.310e+03|  0.19|     -|   5 (~0%)|   790 (~0%)|   750 (~0%)|    -|
+|  o VITIS_LOOP_20_1                         |     -|              -|        10|        8|    16|       yes|      129|  1.290e+03|  7.30|     -|         -|           -|           -|    -|
++--------------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+------+----------+------------+------------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* Other Ports
++-------+---------+-----------+----------+
+| Port  | Mode    | Direction | Bitwidth |
++-------+---------+-----------+----------+
+| r     | ap_vld  | out       | 32       |
+| theta | ap_vld  | out       | 32       |
+| x     | ap_none | in        | 32       |
+| y     | ap_none | in        | 32       |
++-------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+----------+
+| Argument | Direction | Datatype |
++----------+-----------+----------+
+| x        | in        | float    |
+| y        | in        | float    |
+| r        | out       | float*   |
+| theta    | out       | float*   |
++----------+-----------+----------+
+
+* SW-to-HW Mapping
++----------+--------------+---------+
+| Argument | HW Interface | HW Type |
++----------+--------------+---------+
+| x        | x            | port    |
+| y        | y            | port    |
+| r        | r            | port    |
+| r        | r_ap_vld     | port    |
+| theta    | theta        | port    |
+| theta    | theta_ap_vld | port    |
++----------+--------------+---------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------------+-----+--------+-----------------+--------+----------+---------+
+| Name                                       | DSP | Pragma | Variable        | Op     | Impl     | Latency |
++--------------------------------------------+-----+--------+-----------------+--------+----------+---------+
+| + cordiccart2pol                           | 10  |        |                 |        |          |         |
+|   icmp_ln12_fu_141_p2                      |     |        | icmp_ln12       | setne  | auto     | 0       |
+|   icmp_ln12_1_fu_147_p2                    |     |        | icmp_ln12_1     | seteq  | auto     | 0       |
+|   or_ln12_fu_153_p2                        |     |        | or_ln12         | or     | auto     | 0       |
+|   fcmp_32ns_32ns_1_2_no_dsp_1_U17          |     |        | tmp_1           | fcmp   | auto     | 1       |
+|   and_ln12_fu_159_p2                       |     |        | and_ln12        | and    | auto     | 0       |
+|   icmp_ln13_fu_220_p2                      |     |        | icmp_ln13       | setne  | auto     | 0       |
+|   icmp_ln13_1_fu_226_p2                    |     |        | icmp_ln13_1     | seteq  | auto     | 0       |
+|   or_ln13_fu_270_p2                        |     |        | or_ln13         | or     | auto     | 0       |
+|   fcmp_32ns_32ns_1_2_no_dsp_1_U17          |     |        | tmp_3           | fcmp   | auto     | 1       |
+|   and_ln13_fu_274_p2                       |     |        | and_ln13        | and    | auto     | 0       |
+|   offset_fu_279_p3                         |     |        | offset          | select | auto_sel | 0       |
+|   xor_ln15_fu_173_p2                       |     |        | xor_ln15        | xor    | auto     | 0       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U15   |     |        | xor_ln16        | xor    | auto     | 0       |
+|   offset_1_fu_287_p3                       |     |        | offset_1        | select | auto_sel | 0       |
+|   y_assign_1_fu_262_p3                     |     |        | y_assign_1      | select | auto_sel | 0       |
+|   x_assign_1_fu_195_p3                     |     |        | x_assign_1      | select | auto_sel | 0       |
+|   fmul_32ns_32ns_32_3_max_dsp_1_U16        | 3   |        | mul             | fmul   | maxdsp   | 2       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U15   | 2   |        | add1            | fadd   | fulldsp  | 3       |
+|  + cordiccart2pol_Pipeline_VITIS_LOOP_20_1 | 5   |        |                 |        |          |         |
+|    icmp_ln22_fu_221_p2                     |     |        | icmp_ln22       | setne  | auto     | 0       |
+|    icmp_ln22_1_fu_227_p2                   |     |        | icmp_ln22_1     | seteq  | auto     | 0       |
+|    or_ln22_fu_233_p2                       |     |        | or_ln22         | or     | auto     | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U5          |     |        | tmp_5           | fcmp   | auto     | 1       |
+|    and_ln22_fu_239_p2                      |     |        | and_ln22        | and    | auto     | 0       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U4        | 3   |        | mul2            | fmul   | maxdsp   | 2       |
+|    faddfsub_32ns_32ns_32_4_full_dsp_1_U2   | 2   |        | y_assign_3      | fadd   | fulldsp  | 3       |
+|    faddfsub_32ns_32ns_32_4_full_dsp_1_U2   | 2   |        | y_assign_4      | fadd   | fulldsp  | 3       |
+|    faddfsub_32ns_32ns_32_4_full_dsp_1_U2   | 2   |        | working_theta_3 | fadd   | fulldsp  | 3       |
+|    working_theta_1_fu_245_p3               |     |        | working_theta_1 | select | auto_sel | 0       |
+|    y_assign_5_fu_257_p3                    |     |        | y_assign_5      | select | auto_sel | 0       |
+|    x_old_fu_264_p3                         |     |        | x_old           | select | auto_sel | 0       |
+|    i_3_fu_174_p2                           |     |        | i_3             | add    | fabric   | 0       |
+|    icmp_ln20_fu_180_p2                     |     |        | icmp_ln20       | seteq  | auto     | 0       |
++--------------------------------------------+-----+--------+-----------------+--------+----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++--------------------------------------------+--------+------+------+------+--------+--------+----------+------+---------+------------------+
+| Name                                       | Usage  | Type | BRAM | URAM | CE_REG | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                                            |        |      |      |      |        |        |          |      |         | Banks            |
++--------------------------------------------+--------+------+------+------+--------+--------+----------+------+---------+------------------+
+| + cordiccart2pol                           |        |      | 0    | 0    |        |        |          |      |         |                  |
+|  + cordiccart2pol_Pipeline_VITIS_LOOP_20_1 |        |      | 0    | 0    |        |        |          |      |         |                  |
+|    Kvalues_U                               | rom_1p |      |      |      | N      |        | Kvalues  | auto | 1       | 32, 16, 1        |
+|    angles_U                                | rom_1p |      |      |      | N      |        | angles   | auto | 1       | 32, 16, 1        |
++--------------------------------------------+--------+------+------+------+--------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++----------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------+
+| Type     | Options | Location                                                                                                                                        | Inferred From                 |
++----------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------+
+| PIPELINE |         | loop VITIS_LOOP_20_1 (C:/Users/duckl/Projects/Research/Cordic/src/cordiccart2pol.cpp:20:19) in cordiccart2pol (../../src/cordiccart2pol.cpp:20) | syn.compile.pipeline_loops=64 |
++----------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------+
+
+
