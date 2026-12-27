@@ -8,13 +8,15 @@
 # -Component  Vitis HLS component folder name (cordic_baseline, cordic_fixed, ...)
 # -Workspace  Vitis workspace folder, if different from -Component (default: same name)
 # -Msg        commit message; put the key numbers in it
+# -Cosim      also archive the C/RTL co-simulation report and log (only if this run included co-sim)
 
 param(
     [Parameter(Mandatory = $true)][string]$Run,
     [Parameter(Mandatory = $true)][string]$Src,
     [Parameter(Mandatory = $true)][string]$Component,
     [string]$Workspace = "",
-    [Parameter(Mandatory = $true)][string]$Msg
+    [Parameter(Mandatory = $true)][string]$Msg,
+    [switch]$Cosim
 )
 
 $ErrorActionPreference = "Stop"
@@ -39,12 +41,17 @@ $files = @{
     "hls\syn\report\csynth.rpt"               = "csynth.rpt"
     "logs\hls_compile.log"                    = "hls_compile.log"
 }
+# Co-sim reports stay in the work_dir after a co-sim run, so copy them only when this run included co-sim
+if ($Cosim) {
+    $files["hls\sim\report\cordiccart2pol_cosim.rpt"] = "cosim.rpt"
+    $files["logs\hls_run_cosim.log"] = "cosim.log"
+}
 foreach ($f in $files.Keys) {
     $p = Join-Path $work $f
     if (Test-Path $p) { Copy-Item $p (Join-Path $dst $files[$f]) }
     else { Write-Warning "Not found (skipped): $p" }
 }
 
-git add $dst $Src RESULTS.md
+git add $dst $Src RESULTS.md scripts
 git commit -m $Msg
 Write-Host "Saved and committed results\$Run"

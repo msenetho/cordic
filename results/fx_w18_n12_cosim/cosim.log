@@ -1,0 +1,319 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol 
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component 'C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol'.
+INFO: [HLS 200-1611] Setting target device to 'xczu7ev-ffvc1156-2-e'
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol.cpp' from hls_config.cfg(7)
+INFO: [HLS 200-10] Adding design file 'C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol.h' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file 'C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol_test.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding test bench file 'C:/Users/duckl/Projects/Research/Cordic/src_fixed/cordiccart2pol_test.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=cordiccart2pol' from hls_config.cfg(6)
+INFO: [HLS 200-1465] Applying config ini 'part=xczu7ev-ffvc1156-2-e' from hls_config.cfg(1)
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/vitis-comp.json
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "C:/AMDDesignTools/2026.1/Vitis/win64/tools/clang-16/bin/clang++"
+   Compiling apatb_cordiccart2pol.cpp
+   Compiling cordiccart2pol.cpp_pre.cpp
+   Compiling cordiccart2pol_test.cpp_pre.cpp
+   Compiling apatb_cordiccart2pol_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+---Testing results----------------------------------
+Test: x=0.8147, y=0.1269, golden theta=0.1545, golden r=0.8245, your theta=0.1549, your r=0.8246
+Test: x=0.6323, y=-0.2785, golden theta=-0.4149, golden r=0.6909, your theta=-0.4146, your r=0.6909
+Test: x=-0.5469, y=-0.9575, golden theta=-2.0898, golden r=1.1027, your theta=-2.0898, your r=1.1027
+Test: x=-0.4854, y=0.7003, golden theta=2.1769, golden r=0.8521, your theta=2.1766, your r=0.8521
+---RMS error----------------------------------
+----------------------------------------------
+   RMSE(R)           RMSE(Theta)
+0.000028173772080 0.000278869643807
+----------------------------------------------
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+
+C:\Users\duckl\Projects\Research\Cordic\cordic_fixed\cordic_fixed\cordiccart2pol\hls\sim\verilog>set PATH= 
+
+C:\Users\duckl\Projects\Research\Cordic\cordic_fixed\cordic_fixed\cordiccart2pol\hls\sim\verilog>call C:/AMDDesignTools/2026.1/Vivado/bin/xelab xil_defaultlib.apatb_cordiccart2pol_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj cordiccart2pol.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm  -L floating_point_v7_1_22 -L floating_point_v7_0_27 --lib "ieee_proposed=./ieee_proposed" -L uvm -relax -i ./svr -i ./axivip -i ./svtb -i ./file_agent -i ./cordiccart2pol_subsystem  -s cordiccart2pol  
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe xil_defaultlib.apatb_cordiccart2pol_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj cordiccart2pol.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_22 -L floating_point_v7_0_27 --lib ieee_proposed=./ieee_proposed -L uvm -relax -i ./svr -i ./axivip -i ./svtb -i ./file_agent -i ./cordiccart2pol_subsystem -s cordiccart2pol 
+Multi-threading is on. Using 6 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/cordiccart2pol.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_cordiccart2pol_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/cordiccart2pol.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cordiccart2pol
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/cordiccart2pol_cordiccart2pol_Pipeline_VITIS_LOOP_23_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cordiccart2pol_cordiccart2pol_Pipeline_VITIS_LOOP_23_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/cordiccart2pol_cordiccart2pol_Pipeline_VITIS_LOOP_23_1_angles_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cordiccart2pol_cordiccart2pol_Pipeline_VITIS_LOOP_23_1_angles_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/cordiccart2pol_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cordiccart2pol_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/cordiccart2pol_mul_18s_16ns_33_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cordiccart2pol_mul_18s_16ns_33_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/file_agent/file_agent_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/svr/svr_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/svr/svr_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/cordiccart2pol_subsystem/cordiccart2pol_subsystem_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/svtb/misc_interface.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/duckl/Projects/Research/Cordic/cordic_fixed/cordic_fixed/cordiccart2pol/hls/sim/verilog/svtb/sv_module_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sv_module_top
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_sv_module_top_sv
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package xil_defaultlib.svr_pkg
+Compiling package xil_defaultlib.file_agent_pkg
+Compiling package xil_defaultlib.cordiccart2pol_subsystem_pkg
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.cordiccart2pol_cordiccart2pol_Pi...
+Compiling module xil_defaultlib.cordiccart2pol_flow_control_loop...
+Compiling module xil_defaultlib.cordiccart2pol_cordiccart2pol_Pi...
+Compiling module xil_defaultlib.cordiccart2pol_mul_18s_16ns_33_1...
+Compiling module xil_defaultlib.cordiccart2pol
+Compiling module xil_defaultlib.misc_interface_default
+Compiling module xil_defaultlib.svr_if(DATA_WIDTH=18)
+Compiling module xil_defaultlib.sv_module_top
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_cordiccart2pol_top
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot cordiccart2pol
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sun Dec 27 17:19:13 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/cordiccart2pol/xsim_script.tcl
+# xsim {cordiccart2pol} -testplusarg UVM_VERBOSITY=UVM_NONE -testplusarg UVM_TESTNAME=cordiccart2pol_test_lib -testplusarg UVM_TIMEOUT=20000000000000 -autoloadwcfg -tclbatch {cordiccart2pol.tcl}
+Time resolution is 1 ps
+source cordiccart2pol.tcl
+## run all
+UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+-----------------------------------------------------------------------------------------------------------
+Name                                               Type                              Size  Value           
+-----------------------------------------------------------------------------------------------------------
+uvm_test_top                                       cordiccart2pol_test_lib           -     @351            
+  top_env                                          cordiccart2pol_env                -     @362            
+    cordiccart2pol_virtual_sqr                     cordiccart2pol_virtual_sequencer  -     @490            
+      rsp_export                                   uvm_analysis_export               -     @499            
+      seq_item_export                              uvm_seq_item_pull_imp             -     @617            
+      arbitration_queue                            array                             0     -               
+      lock_queue                                   array                             0     -               
+      num_last_reqs                                integral                          32    'd1             
+      num_last_rsps                                integral                          32    'd1             
+    env_master_svr_x                               uvm_env                           -     @385            
+      m_agt                                        uvm_agent                         -     @633            
+        drv                                        uvm_driver #(REQ,RSP)             -     @781            
+          rsp_port                                 uvm_analysis_port                 -     @800            
+          seq_item_port                            uvm_seq_item_pull_port            -     @790            
+        mon                                        uvm_monitor                       -     @810            
+          item_collect_port                        uvm_analysis_port                 -     @821            
+        sqr                                        uvm_sequencer                     -     @644            
+          rsp_export                               uvm_analysis_export               -     @653            
+          seq_item_export                          uvm_seq_item_pull_imp             -     @771            
+          arbitration_queue                        array                             0     -               
+          lock_queue                               array                             0     -               
+          num_last_reqs                            integral                          32    'd1             
+          num_last_rsps                            integral                          32    'd1             
+    env_master_svr_y                               uvm_env                           -     @398            
+      m_agt                                        uvm_agent                         -     @839            
+        drv                                        uvm_driver #(REQ,RSP)             -     @987            
+          rsp_port                                 uvm_analysis_port                 -     @1006           
+          seq_item_port                            uvm_seq_item_pull_port            -     @996            
+        mon                                        uvm_monitor                       -     @1016           
+          item_collect_port                        uvm_analysis_port                 -     @1027           
+        sqr                                        uvm_sequencer                     -     @850            
+          rsp_export                               uvm_analysis_export               -     @859            
+          seq_item_export                          uvm_seq_item_pull_imp             -     @977            
+          arbitration_queue                        array                             0     -               
+          lock_queue                               array                             0     -               
+          num_last_reqs                            integral                          32    'd1             
+          num_last_rsps                            integral                          32    'd1             
+    env_slave_svr_r                                uvm_env                           -     @408            
+      s_agt                                        uvm_agent                         -     @1045           
+        drv                                        uvm_driver #(REQ,RSP)             -     @1193           
+          rsp_port                                 uvm_analysis_port                 -     @1212           
+          seq_item_port                            uvm_seq_item_pull_port            -     @1202           
+        mon                                        uvm_monitor                       -     @1222           
+          item_collect_port                        uvm_analysis_port                 -     @1233           
+        sqr                                        uvm_sequencer                     -     @1056           
+          rsp_export                               uvm_analysis_export               -     @1065           
+          seq_item_export                          uvm_seq_item_pull_imp             -     @1183           
+          arbitration_queue                        array                             0     -               
+          lock_queue                               array                             0     -               
+          num_last_reqs                            integral                          32    'd1             
+          num_last_rsps                            integral                          32    'd1             
+    env_slave_svr_theta                            uvm_env                           -     @418            
+      s_agt                                        uvm_agent                         -     @1251           
+        drv                                        uvm_driver #(REQ,RSP)             -     @1399           
+          rsp_port                                 uvm_analysis_port                 -     @1418           
+          seq_item_port                            uvm_seq_item_pull_port            -     @1408           
+        mon                                        uvm_monitor                       -     @1428           
+          item_collect_port                        uvm_analysis_port                 -     @1439           
+        sqr                                        uvm_sequencer                     -     @1262           
+          rsp_export                               uvm_analysis_export               -     @1271           
+          seq_item_export                          uvm_seq_item_pull_imp             -     @1389           
+          arbitration_queue                        array                             0     -               
+          lock_queue                               array                             0     -               
+          num_last_reqs                            integral                          32    'd1             
+          num_last_rsps                            integral                          32    'd1             
+    refm                                           cordiccart2pol_reference_model    -     @428            
+      trans_num_idx                                integral                          32    'h0             
+    subsys_mon                                     cordiccart2pol_subsystem_monitor  -     @441            
+      scbd                                         cordiccart2pol_scoreboard         -     @1461           
+        refm                                       cordiccart2pol_reference_model    -     @428            
+          trans_num_idx                            integral                          32    'h0             
+        TVOUT_transaction_size_queue               da(integral)                      0     -               
+        file_wr_port_r_r                           <unknown>                         -     @1471           
+          TV_FILE                                  string                            0     ""              
+          fp                                       integral                          32    'hxxxxxxxx      
+          file_open                                integral                          32    'h0             
+          write_file_done                          integral                          32    'h0             
+          write_section_done                       integral                          32    'h0             
+          TRANSACTION_NUM                          integral                          32    'h0             
+          transaction_num_idx                      integral                          32    'h0             
+          TRANSACTION_DEPTH                        integral                          32    'h0             
+          TRANSACTION_DEPTH_queue                  da(integral)                      0     -               
+          TRANSACTION_DEPTH_queue_for_depth_check  da(integral)                      0     -               
+          transaction_depth_idx                    integral                          32    'h0             
+          ap_done_num_idx                          integral                          32    'h0             
+          is_binary                                integral                          32    'h0             
+        write_file_done_r_r                        integral                          32    'h0             
+        write_section_done_r_r                     integral                          32    'h0             
+        file_wr_port_theta_theta                   <unknown>                         -     @1472           
+          TV_FILE                                  string                            0     ""              
+          fp                                       integral                          32    'hxxxxxxxx      
+          file_open                                integral                          32    'h0             
+          write_file_done                          integral                          32    'h0             
+          write_section_done                       integral                          32    'h0             
+          TRANSACTION_NUM                          integral                          32    'h0             
+          transaction_num_idx                      integral                          32    'h0             
+          TRANSACTION_DEPTH                        integral                          32    'h0             
+          TRANSACTION_DEPTH_queue                  da(integral)                      0     -               
+          TRANSACTION_DEPTH_queue_for_depth_check  da(integral)                      0     -               
+          transaction_depth_idx                    integral                          32    'h0             
+          ap_done_num_idx                          integral                          32    'h0             
+          is_binary                                integral                          32    'h0             
+        write_file_done_theta_theta                integral                          32    'h0             
+        write_section_done_theta_theta             integral                          32    'h0             
+      svr_master_x_imp                             uvm_analysis_imp_svr_master_x     -     @450            
+      svr_master_y_imp                             uvm_analysis_imp_svr_master_y     -     @460            
+      svr_slave_r_imp                              uvm_analysis_imp_svr_slave_r      -     @470            
+      svr_slave_theta_imp                          uvm_analysis_imp_svr_slave_theta  -     @480            
+    env_master_svr_x                               uvm_env                           -     @385            
+    env_master_svr_y                               uvm_env                           -     @398            
+    env_slave_svr_r                                uvm_env                           -     @408            
+    env_slave_svr_theta                            uvm_env                           -     @418            
+    refm                                           cordiccart2pol_reference_model    -     @428            
+    cordiccart2pol_virtual_sqr                     cordiccart2pol_virtual_sequencer  -     @490            
+    cordiccart2pol_cfg                             cordiccart2pol_config             -     @376            
+      port_x_cfg                                   svr_config                        -     @377            
+        svr_type                                   svr_inst_type                     32    SVR_MASTER      
+        prt_type                                   svr_protocol_type                 32    AP_NONE         
+        is_active                                  svr_active_passive_enum           1     SVR_ACTIVE      
+        reset_level                                svr_reset_level_enum              1     RESET_LEVEL_HIGH
+        spec_cfg                                   svr_spec_cfg_enum                 32    NORMAL          
+        clatency                                   svr_latency                       -     @378            
+          transfer_latency                         integral                          32    'h0             
+      port_y_cfg                                   svr_config                        -     @379            
+        svr_type                                   svr_inst_type                     32    SVR_MASTER      
+        prt_type                                   svr_protocol_type                 32    AP_NONE         
+        is_active                                  svr_active_passive_enum           1     SVR_ACTIVE      
+        reset_level                                svr_reset_level_enum              1     RESET_LEVEL_HIGH
+        spec_cfg                                   svr_spec_cfg_enum                 32    NORMAL          
+        clatency                                   svr_latency                       -     @380            
+          transfer_latency                         integral                          32    'h0             
+      port_r_cfg                                   svr_config                        -     @381            
+        svr_type                                   svr_inst_type                     32    SVR_SLAVE       
+        prt_type                                   svr_protocol_type                 32    AP_VLD          
+        is_active                                  svr_active_passive_enum           1     SVR_ACTIVE      
+        reset_level                                svr_reset_level_enum              1     RESET_LEVEL_HIGH
+        spec_cfg                                   svr_spec_cfg_enum                 32    NORMAL          
+        clatency                                   svr_latency                       -     @382            
+          transfer_latency                         integral                          32    'h0             
+      port_theta_cfg                               svr_config                        -     @383            
+        svr_type                                   svr_inst_type                     32    SVR_SLAVE       
+        prt_type                                   svr_protocol_type                 32    AP_VLD          
+        is_active                                  svr_active_passive_enum           1     SVR_ACTIVE      
+        reset_level                                svr_reset_level_enum              1     RESET_LEVEL_HIGH
+        spec_cfg                                   svr_spec_cfg_enum                 32    NORMAL          
+        clatency                                   svr_latency                       -     @384            
+          transfer_latency                         integral                          32    'h0             
+      check_ena                                    integral                          32    'h0             
+      cover_ena                                    integral                          32    'h0             
+-----------------------------------------------------------------------------------------------------------
+
+UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 4 [0.00%] @ "125000"
+// RTL Simulation : 1 / 4 [100.00%] @ "305000"
+// RTL Simulation : 2 / 4 [100.00%] @ "455000"
+// RTL Simulation : 3 / 4 [100.00%] @ "605000"
+// RTL Simulation : 4 / 4 [100.00%] @ "755000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 825 ns : File "C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+## quit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 27 17:19:21 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+---Testing results----------------------------------
+Test: x=0.8147, y=0.1269, golden theta=0.1545, golden r=0.8245, your theta=0.1549, your r=0.8246
+Test: x=0.6323, y=-0.2785, golden theta=-0.4149, golden r=0.6909, your theta=-0.4146, your r=0.6909
+Test: x=-0.5469, y=-0.9575, golden theta=-2.0898, golden r=1.1027, your theta=-2.0898, your r=1.1027
+Test: x=-0.4854, y=0.7003, golden theta=2.1769, golden r=0.8521, your theta=2.1766, your r=0.8521
+---RMS error----------------------------------
+----------------------------------------------
+   RMSE(R)           RMSE(Theta)
+0.000028173772080 0.000278869643807
+----------------------------------------------
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [HLS 200-112] Total CPU user time: 4 seconds. Total CPU system time: 7 seconds. Total elapsed time: 146.358 seconds; peak allocated memory: 215.359 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 2m 33s

@@ -79,8 +79,27 @@ Fixed-point notes:
   error is part of the measured RMSE. Evidence: `results/fx_w16_n12/`.
 - FX-18: RMSE(theta) is within 1.4% of float N=12; RMSE(r) is about 180x larger than float but still about 35x under the threshold.
 
+## Selected design (2026-12-27)
+
+**ap_fixed<18,3>, N = 12, shift-add** (FX-18) is carried forward to RTL co-simulation and board integration.
+
+Reasoning: it uses about 28% of the theta error budget (3.6x margin) and about 3% of the r budget (35x margin),
+against 60% and 9x for FX-16. The accuracy evidence rests on only 4 test inputs with no axis cases, so margin
+was weighted over FX-16's savings: 59 LUTs (about 0.03% of the ZU7EV) and a shorter estimated clock that only
+matters if the design is clocked above the 10 ns target.
+
+## RTL co-simulation
+
+| Design | Simulator | Status | RMSE(r) | RMSE(theta) | Latency (cycles) | Interval (cycles) | Total for 4 calls |
+|---|---|---|---|---|---|---|---|
+| FX-18, N = 12 | xsim (Verilog) | **Pass** | 2.82e-5 | 2.79e-4 | 14 | 15 | 59 |
+
+- The generated Verilog produced RMSE values identical to C simulation, digit for digit.
+- Co-sim measured 14 / 15 cycles; the synthesis report estimated 16 / 17. These are simulated cycle counts,
+  not board measurements. At the 10 ns target, a 15-cycle interval is about 6.7 M conversions/s.
+- Evidence: `results/fx_w18_n12_cosim/` (2026-12-27).
+
 ## Not yet done
-- RTL co-simulation of any variant.
 - Axis and zero inputs.
 - Provided LUT implementation (`cordic_LUT`).
 - ZCU104 board integration.
