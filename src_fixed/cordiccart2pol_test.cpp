@@ -75,7 +75,28 @@ int main()
 
     int success = (rmse_r.error < error_threshold) && (rmse_theta.error < error_threshold);
 
+	double edge[5][2] = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {0, 0}};
+	bool edgeOkay = true;
+
+	printf("---Edge cases (each must be within 0.001)----\n");
+	for(int i = 0; i < 5; i++) {
+		cordiccart2pol(edge[i][0], edge[i][1], &r, &theta);
+		double ref_r = sqrt((edge[i][1] * edge[i][1]) + (edge[i][0] * edge[i][0]));
+		double ref_theta = atan2(edge[i][1], edge[i][0]);
+		double err_r = fabs((double)r - ref_r);
+		double err_theta = fabs((double)theta - ref_theta);
+
+		printf("Edge: x=%5.1f, y=%5.1f, ref theta=%.4f, ref r=%.4f, your theta=%.4f, your r=%.4f  %s\n",
+       		edge[i][0], edge[i][1], ref_theta, ref_r, (double)theta, (double)r,
+       		(err_r < 0.001 && err_theta < 0.001) ? "PASS" : "FAIL");
+
+		if (err_r >= 0.001 || err_theta >= 0.001) {
+			edgeOkay = false;
+		}
+	}
+
+	success = success && edgeOkay;
+
     if (success) return 0;
     else return 1;
-
 }

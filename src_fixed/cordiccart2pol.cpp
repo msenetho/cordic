@@ -11,9 +11,11 @@ const data_t INV_G 	= 0.607253;
 
 void cordiccart2pol(data_t x, data_t y, data_t * r,  data_t * theta)
 {	
+	bool isZero = (x == 0 && y == 0);
+	
 	data_t offset = 0;
 	if (x < 0) {
-		if (y > 0) offset = PI;
+		if (y >= 0) offset = PI;
 		else offset = -PI;
 		x = -x;
 		y = -y;
@@ -33,5 +35,5 @@ void cordiccart2pol(data_t x, data_t y, data_t * r,  data_t * theta)
 		}
 	}
 	*r = x * INV_G;
-	*theta = working_theta + offset;
+	*theta = isZero ? data_t(0) : data_t(working_theta + offset);
 }

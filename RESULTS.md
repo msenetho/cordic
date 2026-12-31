@@ -99,7 +99,29 @@ matters if the design is clocked above the 10 ns target.
   not board measurements. At the 10 ns target, a 15-cycle interval is about 6.7 M conversions/s.
 - Evidence: `results/fx_w18_n12_cosim/` (2026-12-27).
 
+## Edge cases: axis and zero inputs (2026-12-30)
+
+Before the fix, FX-18 failed two of five edge inputs (checked against `atan2` and `sqrt` by compiling the
+FX-18 source with AMD's open-source `ap_fixed` headers outside Vitis; not a Vitis run):
+(-1, 0) gave theta = -pi instead of +pi (offset chosen with `y > 0`), and (0, 0) gave theta = 1.7425
+(the sum of the 12 angles) instead of 0.
+
+Fix in `src_fixed/cordiccart2pol.cpp`: Stage 1 uses `y >= 0` for the +pi offset, and a flag `isZero`, set from
+the original inputs, selects theta = 0 at the output. Latency stays fixed (no early exit).
+
+The testbench in `src_fixed/` now checks the 5 edge cases separately: each must be within 0.001 in r and theta,
+and `main()` passes only if both the original 4-input RMSE and every edge case pass. The edge cases are not
+added to the RMSE, so RMSE values stay comparable with every earlier run.
+
+| Design | RMSE(r) | RMSE(theta) | Edge cases | Latency / interval | Est. clock | BRAM / DSP / FF / LUT |
+|---|---|---|---|---|---|---|
+| FX-18 | 2.82e-5 | 2.79e-4 | 3 / 5 pass | 16 / 17 | 2.880 | 0 / 1 / 160 / 580 |
+| FX-18 + edge fix | 2.82e-5 | 2.79e-4 | **5 / 5 pass** | 16 / 17 | 2.880 | 0 / 1 / 178 / 615 |
+
+- The fix cost 35 LUTs and 18 FFs (a zero detector and an output mux) and no cycles. Evidence: `results/fx_w18_n12_edgefix/`.
+- The float source in `src/` still has both edge-case bugs; it is kept unchanged as the historical reference.
+- The co-simulation above was run before the fix; the fixed design has not been co-simulated yet.
+
 ## Not yet done
-- Axis and zero inputs.
 - Provided LUT implementation (`cordic_LUT`).
 - ZCU104 board integration.
