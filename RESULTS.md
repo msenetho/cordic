@@ -92,12 +92,14 @@ matters if the design is clocked above the 10 ns target.
 
 | Design | Simulator | Status | RMSE(r) | RMSE(theta) | Latency (cycles) | Interval (cycles) | Total for 4 calls |
 |---|---|---|---|---|---|---|---|
-| FX-18, N = 12 | xsim (Verilog) | **Pass** | 2.82e-5 | 2.79e-4 | 14 | 15 | 59 |
+| FX-18, N = 12 | xsim (Verilog) | **Pass** | 2.82e-5 | 2.79e-4 | 14 | 15 | 59 (4 calls) |
+| FX-18 + edge fix | xsim (Verilog) | **Pass**, 5/5 edge cases | 2.82e-5 | 2.79e-4 | 14 | 15 | 134 (9 calls) |
 
 - The generated Verilog produced RMSE values identical to C simulation, digit for digit.
 - Co-sim measured 14 / 15 cycles; the synthesis report estimated 16 / 17. These are simulated cycle counts,
   not board measurements. At the 10 ns target, a 15-cycle interval is about 6.7 M conversions/s.
-- Evidence: `results/fx_w18_n12_cosim/` (2026-12-27).
+- Evidence: `results/fx_w18_n12_cosim/` (2026-12-27) and `results/fx_w18_n12_edgefix_cosim/` (2026-12-30).
+- The edge-fixed design is the current final candidate for board integration.
 
 ## Edge cases: axis and zero inputs (2026-12-30)
 
@@ -120,7 +122,7 @@ added to the RMSE, so RMSE values stay comparable with every earlier run.
 
 - The fix cost 35 LUTs and 18 FFs (a zero detector and an output mux) and no cycles. Evidence: `results/fx_w18_n12_edgefix/`.
 - The float source in `src/` still has both edge-case bugs; it is kept unchanged as the historical reference.
-- The co-simulation above was run before the fix; the fixed design has not been co-simulated yet.
+- The fixed design passed C/RTL co-simulation, including all 5 edge cases (see above).
 
 ## Not yet done
 - Provided LUT implementation (`cordic_LUT`).
